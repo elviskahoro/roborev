@@ -222,6 +222,18 @@ files from the same commit, so workflow changes run before merging. Run
 `make check-actions` locally, then check the PR's jobs on GitHub. Changes to the
 Windows migration workflow also run its migration test.
 
+#### Debugging an RWX run
+
+The `rwx` CLI needs `RWX_ACCESS_TOKEN`. A 403 from `rwx results <run-id>` or
+from fetching the run URL means the token is missing.
+
+1. Check the run status first. A `succeeded` run has nothing to debug.
+2. Look for RWX token variables in the shell session with
+   `env | grep -i rwx`. Do not print their values.
+3. If the variables are named per organization, export the one that matches the
+   run URL's organization as `RWX_ACCESS_TOKEN`.
+4. Run `rwx results <run-id>` and `rwx logs`.
+
 ### Codex skill conformance evaluation
 
 The opt-in live evaluation checks that ordinary natural-language review and fix
