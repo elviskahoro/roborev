@@ -190,6 +190,13 @@ Use `testify` (`github.com/stretchr/testify`) for all test assertions. Use `requ
 - Format Zensical Markdown sources with `make markdown`; prose wraps at 80 columns while tables remain unchanged. The non-mutating `make markdown-ci` check runs in the `prek` pre-push hook and CI.
 - Use `prek run --all-files --hook-stage pre-push` to execute the push hooks manually. Run `make lint` only when you explicitly want golangci-lint to apply fixes.
 - Useful build/lint checks: `go build ./...`, `make lint`, `make lint-ci`, `prek run --all-files --hook-stage pre-push`
+- Debugging an RWX CI run: the `rwx` CLI needs `RWX_ACCESS_TOKEN`. A 403 from
+  `rwx results <run-id>` or from fetching the run URL means the token is
+  missing. Check the shell session for RWX token variables
+  (`env | grep -i rwx`, without printing values). If they are named per
+  organization, export the one matching the run URL's org as
+  `RWX_ACCESS_TOKEN`, then use `rwx results <run-id>` and `rwx logs`. Check the
+  run status first: a `succeeded` run has nothing to debug.
 
 Test conventions:
 
